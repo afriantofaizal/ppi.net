@@ -1,0 +1,25 @@
+# Alamat lama dari situs sebelumnya
+RedirectMatch 301 ^/contact-us/?$ /kontak/
+RedirectMatch 301 ^/product/fiber-optics/?$ /layanan/fiber-optic/
+RedirectMatch 301 ^/product/wireless/?$ /layanan/wireless/
+RedirectMatch 301 ^/product/vsat/?$ /layanan/v-sat/
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Nama file ini berubah setiap build, jadi aman disimpan lama di browser.
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Gambar dan video di /media. Kalau isinya diganti, ganti juga nama filenya.
+  <FilesMatch "\.(webp|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

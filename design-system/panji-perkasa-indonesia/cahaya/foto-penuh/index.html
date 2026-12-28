@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Foto orang dengan pita neon yang mengitarinya, satu bingkai 3:2 tanpa peleburan tepi. Bagian gelapnya diatur di CSS situs. Fotonya dipilih lewat variabel "adegan". -->
+<html lang="id" data-composition-variables='[{"id": "adegan", "type": "enum", "label": "Foto", "default": "beranda", "options": [{"value": "beranda", "label": "Beranda"}, {"value": "tentang", "label": "Tentang kami"}, {"value": "smartconnect", "label": "Smartconnect"}, {"value": "securenet", "label": "Securenet"}]}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1620, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="cahaya.js"></script>
+    <script src="adegan.js"></script>
+    <script src="pita.js"></script>
+    <style>
+      * { margin: 0; padding: 0; }
+      html, body, #foto-penuh { width: 1620px; height: 1080px; overflow: hidden; background: #1e0429; }
+      canvas, img { position: absolute; left: 0; top: 0; width: 1620px; height: 1080px; }
+    </style>
+  </head>
+  <body>
+    <div id="foto-penuh" data-composition-id="foto-penuh" data-start="0" data-duration="6" data-fps="30" data-width="1620" data-height="1080">
+      <img class="latar" data-adegan="beranda" src="assets/beranda-penuh-latar.webp" alt="" />
+      <img class="latar" data-adegan="tentang" src="assets/tentang-penuh-latar.webp" alt="" />
+      <img class="latar" data-adegan="smartconnect" src="assets/smartconnect-penuh-latar.webp" alt="" />
+      <img class="latar" data-adegan="securenet" src="assets/securenet-penuh-latar.webp" alt="" />
+      <canvas id="belakang" width="1620" height="1080"></canvas>
+      <img class="orang" data-adegan="beranda" src="assets/beranda-penuh-orang.webp" alt="" />
+      <img class="orang" data-adegan="tentang" src="assets/tentang-penuh-orang.webp" alt="" />
+      <img class="orang" data-adegan="smartconnect" src="assets/smartconnect-penuh-orang.webp" alt="" />
+      <img class="orang" data-adegan="securenet" src="assets/securenet-penuh-orang.webp" alt="" />
+      <canvas id="depan" width="1620" height="1080"></canvas>
+    </div>
+    <script>
+      const nama = (window.__hyperframes?.getVariables?.() ?? {}).adegan || "beranda";
+      document.querySelectorAll("img").forEach((i) => { if (i.dataset.adegan !== nama) i.remove(); });
+      const gambar = pitaFoto(document.getElementById("belakang"), document.getElementById("depan"), nama, "penuh");
+      const jam = { t: 0 }, tl = gsap.timeline({ paused: true });
+      tl.fromTo(jam, { t: 0 }, { t: 6, duration: 6, ease: "none", onUpdate: () => gambar(jam.t) }, 0);
+      gambar(0);
+      window.__timelines["foto-penuh"] = tl;
+    </script>
+  </body>
+</html>

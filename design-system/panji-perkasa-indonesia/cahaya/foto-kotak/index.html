@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Foto orang dengan pita neon yang mengitarinya, bingkai kotak. Fotonya dipilih lewat variabel "adegan". -->
+<html lang="id" data-composition-variables='[{"id": "adegan", "type": "enum", "label": "Foto", "default": "cakupan", "options": [{"value": "smartconnect", "label": "Smartconnect"}, {"value": "securenet", "label": "Securenet"}, {"value": "cakupan", "label": "Cakupan"}]}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="cahaya.js"></script>
+    <script src="adegan.js"></script>
+    <script src="pita.js"></script>
+    <style>
+      * { margin: 0; padding: 0; }
+      html, body, #foto-kotak { width: 1080px; height: 1080px; overflow: hidden; background: #1e0429; }
+      canvas, img { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; }
+    </style>
+  </head>
+  <body>
+    <div id="foto-kotak" data-composition-id="foto-kotak" data-start="0" data-duration="6" data-fps="30" data-width="1080" data-height="1080">
+      <img class="latar" data-adegan="smartconnect" src="assets/smartconnect-kotak-latar.webp" alt="" />
+      <img class="latar" data-adegan="securenet" src="assets/securenet-kotak-latar.webp" alt="" />
+      <img class="latar" data-adegan="cakupan" src="assets/cakupan-kotak-latar.webp" alt="" />
+      <canvas id="belakang" width="1080" height="1080"></canvas>
+      <img class="orang" data-adegan="smartconnect" src="assets/smartconnect-kotak-orang.webp" alt="" />
+      <img class="orang" data-adegan="securenet" src="assets/securenet-kotak-orang.webp" alt="" />
+      <img class="orang" data-adegan="cakupan" src="assets/cakupan-kotak-orang.webp" alt="" />
+      <canvas id="depan" width="1080" height="1080"></canvas>
+    </div>
+    <script>
+      const nama = (window.__hyperframes?.getVariables?.() ?? {}).adegan || "cakupan";
+      document.querySelectorAll("img").forEach((i) => { if (i.dataset.adegan !== nama) i.remove(); });
+      const gambar = pitaFoto(document.getElementById("belakang"), document.getElementById("depan"), nama, "kotak");
+      const jam = { t: 0 }, tl = gsap.timeline({ paused: true });
+      tl.fromTo(jam, { t: 0 }, { t: 6, duration: 6, ease: "none", onUpdate: () => gambar(jam.t) }, 0);
+      gambar(0);
+      window.__timelines["foto-kotak"] = tl;
+    </script>
+  </body>
+</html>

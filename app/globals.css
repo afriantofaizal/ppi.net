@@ -1,0 +1,296 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Sumber gambar, dokumen, dan skill agen bukan bagian situs. */
+@source not "../design-system";
+@source not "../.claude";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-pink: var(--pink);
+  --color-night: var(--night);
+  --color-soft: var(--soft);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Satu keluarga warna merek: ungu tua, pink, dan ungu muda. */
+  --pink: #f472b6;
+  /* Ungu tua logo, untuk teks dan ikon. */
+  --plum: #2e0a38;
+  /* Latar sampul, banner, dan panel gelap. Sama persis dengan tepi gambar di public/media. */
+  --night: #1e0429;
+  /* Bidang terang selain putih. */
+  --soft: #f8f1f8;
+  /* Panah link: redup saat pasif, menyala saat disentuh kursor atau ditekan. Di latar gelap diganti oleh `on-night`. */
+  --arrow: color-mix(in srgb, var(--plum) 60%, white);
+  --arrow-active: var(--color-pink-700);
+
+  /* Abu-abu dan garis dari tema shadcn "Mist". */
+  --background: oklch(1 0 0);
+  --foreground: var(--plum);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--plum);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--plum);
+  --primary: var(--plum);
+  --primary-foreground: oklch(0.987 0.002 197.1);
+  --secondary: oklch(0.963 0.002 197.1);
+  --secondary-foreground: var(--plum);
+  --muted: oklch(0.963 0.002 197.1);
+  /* Mist asli 0.56. Digelapkan sampai 7:1, juga di atas latar abu-abu. */
+  --muted-foreground: oklch(0.43 0.021 213.5);
+  --accent: oklch(0.963 0.002 197.1);
+  --accent-foreground: var(--plum);
+  /* Mist asli 0.577. Digelapkan supaya pesan kesalahan 7:1, juga di atas abu-abu. */
+  --destructive: oklch(0.46 0.18 27.3);
+  --border: oklch(0.925 0.005 214.3);
+  --input: oklch(0.925 0.005 214.3);
+  /* Mist asli 0.723. Digelapkan supaya fokus keyboard terlihat jelas. */
+  --ring: oklch(0.45 0.017 213.2);
+  /* Garis tepi kolom isian, minimal 3:1 terhadap latar. */
+  --field-border: oklch(0.61 0.014 214.4);
+  --radius: 0.625rem;
+
+  /* Tombol aksi utama, di latar putih maupun gelap. */
+  --action: var(--pink);
+  /* Teks gelap 6,5:1. Teks putih hanya 2,7:1 di atas warna ini. */
+  --action-foreground: var(--plum);
+
+  /* Kotak "Perlu diisi" selama situs masih draf. */
+  --draft: #e89923;
+}
+
+/* Judul: Plus Jakarta Sans tebal, hurufnya dirapatkan, jarak katanya tidak. */
+@utility heading {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+/* Judul paling besar di tiap halaman. */
+@utility display {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  word-spacing: 0.05em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* Bidang gelap beserta teksnya. Teks redup, garis, dan garis fokusnya ikut terang. */
+@utility on-night {
+  background-color: var(--night);
+  color: white;
+  --arrow: color-mix(in srgb, white 55%, var(--night));
+  --arrow-active: var(--pink);
+  --muted-foreground: #e2d2e7;
+  --border: oklch(1 0 0 / 20%);
+  --ring: white;
+}
+
+/* Kartu putih di atas bidang gelap: warna teks redup, garis, dan fokusnya kembali seperti di halaman putih. */
+@utility on-paper {
+  --background: oklch(1 0 0);
+  --foreground: var(--plum);
+  --arrow: color-mix(in srgb, var(--plum) 60%, white);
+  --arrow-active: var(--color-pink-700);
+  --muted: oklch(0.963 0.002 197.1);
+  background-color: var(--background);
+  color: var(--foreground);
+  --muted-foreground: oklch(0.43 0.021 213.5);
+  --border: oklch(0.925 0.005 214.3);
+  --ring: oklch(0.45 0.017 213.2);
+}
+
+/* Navbar tanpa latar di atas sampul gelap. Tombol dan link di dalamnya ikut terang. */
+@utility on-cover {
+  --background: transparent;
+  --foreground: white;
+  --muted: oklch(1 0 0 / 16%);
+  --border: oklch(1 0 0 / 50%);
+  --ring: white;
+  color: white;
+}
+
+/* Lapisan gelap di atas sampul. `shade-nav` hanya di belakang navbar. `shade-side` untuk sampul `-penuh`:
+   gelap di sisi teks (lebarnya `--side`), ditambah gelap di belakang navbar (kadarnya `--nav`, lebih
+   tinggi untuk foto yang terang). */
+@utility shade-nav {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--night) 90%, transparent),
+    color-mix(in srgb, var(--night) 65%, transparent) 3.6rem,
+    transparent 6rem
+  );
+}
+@utility shade-side {
+  --dark: var(--side, 25%);
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--night) var(--nav, 46%), transparent) 3.4rem,
+      transparent 8rem
+    ),
+    linear-gradient(
+      to right,
+      var(--night),
+      color-mix(in srgb, var(--night) 90%, transparent) calc(var(--dark) * 0.25),
+      color-mix(in srgb, var(--night) 50%, transparent) calc(var(--dark) * 0.55),
+      color-mix(in srgb, var(--night) 14%, transparent) calc(var(--dark) * 0.82),
+      transparent var(--dark)
+    );
+}
+
+/* Tepi gambar melebur ke warna di belakangnya, jadi tidak ada garis sambungan. */
+@utility fade-t {
+  mask-image: linear-gradient(to bottom, transparent, black 12%);
+}
+@utility fade-l {
+  mask-image: linear-gradient(to right, transparent, black 26%);
+}
+@utility fade-b {
+  mask-image: linear-gradient(to top, transparent, black 20%);
+}
+@utility fade-x {
+  mask-image: linear-gradient(to right, transparent, black 20%, black 82%, transparent);
+}
+
+@utility site-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Gambar kartu mengecil ke ukuran aslinya saat masuk layar. */
+@keyframes settle {
+  from {
+    scale: 1.14;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .image-settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+/* Garis cahaya di `SignalPath` tergambar dari luar ke dalam gedung mengikuti gulir.
+   Tanpa dukungan browser atau dengan gerak minimal, garisnya langsung utuh. */
+@keyframes signal-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .signal-view {
+      view-timeline: --sinyal block;
+    }
+    :is(.signal-out, .signal-wave, .signal-in, .signal-share) path {
+      stroke-dasharray: 1;
+      animation: signal-draw linear both;
+      animation-timeline: --sinyal;
+    }
+    :is(.signal-out, .signal-wave) path {
+      animation-range: cover 14% cover 30%;
+    }
+    .signal-in path {
+      animation-range: cover 29% cover 38%;
+    }
+    .signal-share path {
+      animation-range: cover 35% cover 44%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}
+
+/* Satu gaya fokus keyboard untuk semua kontrol. Sengaja di luar @layer
+   supaya menang atas outline-none bawaan komponen shadcn. */
+:is(a, button, input, textarea):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+[aria-invalid="true"]:focus-visible {
+  outline-color: var(--destructive);
+}
+[data-slot="accordion-trigger"]:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-2xl);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Tidak menyisakan satu kata sendirian di baris terakhir. */
+  p, li, dd {
+    text-wrap: pretty;
+  }
+  /* Layar sangat sempit atau huruf sangat besar: kata panjang boleh dipatahkan daripada terpotong. */
+  @media (width < 20rem) {
+    body {
+      overflow-wrap: anywhere;
+    }
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  a, button, input, textarea {
+    touch-action: manipulation;
+  }
+  html {
+    @apply font-sans;
+    /* Tinggi header yang menempel, supaya fokus tidak tertutup. */
+    scroll-padding-top: 5.75rem;
+  }
+}
